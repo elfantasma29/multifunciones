@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multifunciones - Plataforma Integrada de APIs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .tech-info {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .tech-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .tech-info p {
+            color: #34495e;
+            margin: 8px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .tech-info .author {
+            margin-top: 15px;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+        
+        .api-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .api-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .api-selector {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .api-selector label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .api-selector select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .api-selector select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .api-description {
+            margin-top: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .input-group textarea {
+            min-height: 200px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .input-group a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .input-group a:hover {
+            text-decoration: underline;
+        }
+        
+        .voice-grid-container {
+            margin-bottom: 20px;
+        }
+        
+        .voice-grid-container label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .voice-btn {
+            padding: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            background: white;
+            color: #2c3e50;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .voice-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .action-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+        
+        .action-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+        }
+        
+        .result-box.show {
+            display: block;
+        }
+        
+        .result-box h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .result-box img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .result-box p {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+        
+        .result-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .result-controls button,
+        .result-controls a {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .play-btn {
+            background: #3498db;
+            color: white;
+        }
+        
+        .play-btn:hover {
+            background: #2980b9;
+        }
+        
+        .play-btn.playing {
+            background: #e74c3c;
+        }
+        
+        .download-btn {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: #d35400;
+        }
+        
+        .status {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        
+        .status.show {
+            display: block;
+        }
+        
+        .status.success {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .status.error {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+        
+        .footer-buttons button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #95a5a6;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .footer-buttons button:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            position: relative;
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .modal-content h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .modal-content h4 {
+            color: #555;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .modal-content p,
+        .modal-content ul {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .modal-content ul {
+            padding-left: 25px;
+        }
+        
+        .modal-content li {
+            margin-bottom: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: #000;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .modal-buttons button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .voice-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .result-controls {
+                flex-direction: column;
+            }
+            
+            .result-controls button,
+            .result-controls a {
+                width: 100%;
+            }
+            
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Multifunciones</h1>
+            <p class="subtitle">Plataforma Integral de Servicios mediante Tecnologías de Terceros</p>
+        </header>
+        
+        <div class="tech-info">
+            <h3>Información Técnica</h3>
+            <p><strong>Tecnología Implementada:</strong> Integración de APIs de terceros para síntesis de voz, descarga de contenido multimedia y generación de contenido con inteligencia artificial</p>
+            <p><strong>Infraestructura:</strong> Plataforma web desarrollada con tecnologías modernas para facilitar el acceso unificado a múltiples servicios externos</p>
+            <p><strong>Financiamiento:</strong> Inversión dedicada al desarrollo, implementación, despliegue y mantenimiento de este sitio web</p>
+            <p class="author"><strong>Autoría:</strong> Autor Anónimo</p>
+        </div>
+        
+        <div class="categories">
+            <button class="category-btn active" onclick="showCategory('tts')">Generación de Texto a Voz</button>
+            <button class="category-btn" onclick="showCategory('downloaders')">Servicios de Descarga</button>
+            <button class="category-btn" onclick="showCategory('generators')">Generadores con IA</button>
+        </div>
+        
+        <div id="tts-section" class="api-section active">
+            <div class="api-selector">
+                <label for="tts-api-select">Seleccione el Servicio de Conversión de Texto a Voz:</label>
+                <select id="tts-api-select" onchange="changeTTSAPI()">
+                    <option value="google">Google Gemini TTS - Sistema Multi-Hablante</option>
+                    <option value="tiktok">TikTok Neural TTS - Voces Naturales</option>
+                    <option value="amazon">Amazon Polly - Síntesis Profesional</option>
+                    <option value="loquendo">Loquendo TTS - Motor Clásico</option>
+                </select>
+                <div id="tts-description" class="api-description"></div>
+            </div>
+            
+            <div id="tts-content"></div>
+        </div>
+        
+        <div id="downloaders-section" class="api-section">
+            <div class="api-selector">
+                <label for="downloader-api-select">Seleccione el Servicio de Descarga:</label>
+                <select id="downloader-api-select" onchange="changeDownloaderAPI()">
+                    <option value="youtube">API 1 - YouTube Video Downloader (Optimizado, exclusivo YouTube)</option>
+                    <option value="spotify">API 2 - Spotify Track Downloader (Descarga de música Spotify)</option>
+                    <option value="social">API 3 - Social Media Downloader (Compatible con múltiples plataformas)</option>
+                </select>
+                <div id="downloader-description" class="api-description"></div>
+            </div>
+            
+            <div id="downloader-content"></div>
+        </div>
+        
+        <div id="generators-section" class="api-section">
+            <div class="api-selector">
+                <label for="generator-api-select">Seleccione el Generador de Contenido:</label>
+                <select id="generator-api-select" onchange="changeGeneratorAPI()">
+                    <option value="music">Generador de Música mediante Inteligencia Artificial</option>
+                    <option value="image">Generador de Imágenes mediante IA (Modelo Flux Realism)</option>
+                </select>
+                <div id="generator-description" class="api-description"></div>
+            </div>
+            
+            <div id="generator-content"></div>
+        </div>
+        
+        <div class="footer-buttons">
+            <button onclick="clearAll()">Limpiar</button>
+            <button onclick="showAbout()">Acerca de</button>
+            <button onclick="showPrivacy()">Política de Privacidad</button>
+            <button onclick="showTerms()">Condiciones del Servicio</button>
+        </div>
+    </div>
+    
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aboutModal')">&times;</span>
+            <h2>Acerca de Multifunciones</h2>
+            
+            <p><strong>Multifunciones</strong> es una plataforma web profesional que integra y facilita el acceso a múltiples servicios de terceros mediante APIs especializadas en conversión de texto a voz, descarga de contenido multimedia y generación de contenido con inteligencia artificial.</p>
+            
+            <h3>Tecnologías Integradas</h3>
+            
+            <h4>Servicios de Conversión de Texto a Voz</h4>
+            <ul>
+                <li><strong>Google Gemini TTS:</strong> Sistema avanzado de generación de voz con soporte para múltiples hablantes simultáneos. Incluye 30 voces conversacionales de alta calidad natural.</li>
+                <li><strong>TikTok Neural TTS:</strong> Motor de síntesis neuronal con voces optimizadas para contenido digital y redes sociales.</li>
+                <li><strong>Amazon Polly:</strong> Plataforma profesional de síntesis de voz con más de 52 voces en más de 20 idiomas diferentes.</li>
+                <li><strong>Loquendo TTS:</strong> Motor clásico de texto a voz con más de 148 voces disponibles en 25 idiomas.</li>
+            </ul>
+            
+            <h4>Servicios de Descarga de Contenido</h4>
+            <ul>
+                <li><strong>YouTube Video Downloader:</strong> Servicio optimizado para descarga de videos desde YouTube con soporte para múltiples resoluciones (360p hasta 2160p/4K).</li>
+                <li><strong>Spotify Track Downloader:</strong> Sistema especializado en la descarga de pistas musicales desde Spotify en formato MP3.</li>
+                <li><strong>Social Media Downloader:</strong> Plataforma universal compatible con múltiples redes sociales y servicios de video.</li>
+            </ul>
+            
+            <h4>Generadores con Inteligencia Artificial</h4>
+            <ul>
+                <li><strong>Music Generator AI:</strong> Generador de música mediante inteligencia artificial con soporte para 7 géneros musicales diferentes.</li>
+                <li><strong>Image Generator AI:</strong> Sistema de generación de imágenes fotorrealistas mediante el modelo Flux Realism, capaz de crear imágenes de 1024x1024 píxeles desde descripciones textuales.</li>
+            </ul>
+            
+            <h3>Características Principales</h3>
+            <ul>
+                <li>Interfaz unificada para múltiples servicios de terceros</li>
+                <li>Selección dinámica de APIs según necesidades específicas</li>
+                <li>No requiere registro de usuario</li>
+                <li>Procesamiento optimizado y eficiente</li>
+                <li>Diseño responsivo compatible con dispositivos móviles</li>
+                <li>Almacenamiento local de preferencias</li>
+            </ul>
+            
+            <h3>Propósito de la Plataforma</h3>
+            <p>Esta plataforma tiene como objetivo proporcionar una experiencia de usuario optimizada y accesible para interactuar con diversos servicios de terceros mediante una interfaz consistente y profesional, eliminando la necesidad de acceder individualmente a cada API externa.</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="closeModal('aboutModal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('privacyModal')">&times;</span>
+            <h2>Política de Privacidad</h2>
+            
+            <h3>1. Naturaleza del Servicio</h3>
+            <p>Multifunciones es una plataforma web que compila y facilita el acceso a servicios de terceros mediante sus interfaces de programación de aplicaciones (APIs). Este sitio web no es propietario ni opera las tecnologías subyacentes utilizadas para la conversión de texto a voz, descarga de contenido multimedia o generación de contenido mediante inteligencia artificial.</p>
+            
+            <h3>2. Recopilación y Tratamiento de Datos</h3>
+            <p>Este sitio web <strong>NO recopila, almacena ni procesa información personal del usuario</strong> de manera automática en servidores externos. Los únicos datos manejados son:</p>
+            <ul>
+                <li><strong>Credenciales de API (API Keys):</strong> Proporcionadas voluntariamente por el usuario y almacenadas exclusivamente en el almacenamiento local del navegador (localStorage). Estas credenciales nunca son transmitidas ni almacenadas en servidores de este sitio web.</li>
+                <li><strong>Preferencias de Usuario:</strong> Configuraciones y selecciones guardadas localmente en el navegador para mejorar la experiencia de uso.</li>
+                <li><strong>Contenido Temporal:</strong> Textos, URLs y configuraciones procesadas que no se almacenan de forma permanente en ningún servidor.</li>
+            </ul>
+            
+            <h3>3. Utilización de Tecnologías de Terceros</h3>
+            <p>Al utilizar esta plataforma, el usuario interactúa directamente con servicios de terceros que mantienen sus propias políticas de privacidad independientes:</p>
+            <ul>
+                <li>Google Gemini (servicio de texto a voz)</li>
+                <li>TikTok TTS API</li>
+                <li>Amazon Web Services - Polly</li>
+                <li>Loquendo TTS</li>
+                <li>Servicios de descarga de YouTube, Spotify y redes sociales</li>
+                <li>Servicios de generación con inteligencia artificial</li>
+            </ul>
+            <p>Se recomienda enfáticamente revisar las políticas de privacidad de cada proveedor de servicios externos para comprender cómo procesan sus datos.</p>
+            
+            <h3>4. Seguridad de Credenciales</h3>
+            <p>Las API Keys y preferencias de usuario se almacenan únicamente en el almacenamiento local del navegador del usuario (localStorage). Estas credenciales nunca son transmitidas a servidores de este sitio web. El usuario es responsable de mantener la seguridad y confidencialidad de sus credenciales de acceso a servicios de terceros.</p>
+            
+            <h3>5. Responsabilidad del Usuario</h3>
+            <p>El usuario reconoce y acepta su responsabilidad sobre:</p>
+            <ul>
+                <li>El uso adecuado y ético de las APIs de terceros</li>
+                <li>El cumplimiento de los términos de servicio de cada proveedor externo</li>
+                <li>Los costos económicos asociados al uso de servicios de pago</li>
+                <li>El contenido que genere, descargue o procese mediante la plataforma</li>
+                <li>El respeto a los derechos de autor y propiedad intelectual</li>
+            </ul>
+            
+            <h3>6. Almacenamiento Local y Cookies</h3>
+            <p>Esta plataforma utiliza únicamente el mecanismo de almacenamiento local (localStorage) del navegador para guardar preferencias de usuario. No se emplean cookies de seguimiento, analíticas de terceros ni sistemas de rastreo de comportamiento.</p>
+            
+            <h3>7. Transferencia de Datos</h3>
+            <p>Los datos procesados por el usuario son transmitidos directamente a los servicios de terceros seleccionados. Este sitio web actúa únicamente como intermediario técnico para facilitar dichas comunicaciones.</p>
+            
+            <h3>8. Derechos del Usuario</h3>
+            <p>Dado que este sitio web no almacena información personal en servidores externos, el usuario mantiene control total sobre sus datos mediante:</p>
+            <ul>
+                <li>La capacidad de eliminar el almacenamiento local de su navegador</li>
+                <li>La gestión directa de sus API Keys con los proveedores de servicios</li>
+                <li>El control sobre qué servicios de terceros utilizar</li>
+            </ul>
+            
+            <h3>9. Modificaciones a esta Política</h3>
+            <p>Esta política de privacidad puede ser actualizada ocasionalmente para reflejar cambios en las prácticas de la plataforma o requisitos legales. Las modificaciones serán publicadas en esta página. Se recomienda revisar periódicamente esta política.</p>
+            
+            <h3>10. Limitación de Responsabilidad sobre Privacidad</h3>
+            <p>Este sitio web no se hace responsable de las políticas de privacidad, tratamiento de datos o prácticas de seguridad de los servicios de terceros integrados. El usuario debe dirigirse directamente a dichos proveedores para cuestiones relacionadas con el manejo de sus datos personales.</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="closeModal('privacyModal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('termsModal')">&times;</span>
+            <h2>Condiciones del Servicio</h2>
+            
+            <h3>1. Aceptación de Términos</h3>
+            <p>Al acceder y utilizar la plataforma Multifunciones, el usuario declara haber leído, comprendido y aceptado en su totalidad estos términos y condiciones. Si no está de acuerdo con alguna disposición, debe abstenerse de utilizar este servicio.</p>
+            
+            <h3>2. Descripción del Servicio</h3>
+            <p>Multifunciones es una plataforma web que compila y facilita el acceso a múltiples servicios de terceros mediante sus interfaces de programación de aplicaciones (APIs). Los servicios integrados incluyen:</p>
+            <ul>
+                <li>Sistemas de conversión de texto a voz (síntesis de voz)</li>
+                <li>Servicios de descarga de contenido multimedia</li>
+                <li>Generadores de contenido mediante inteligencia artificial</li>
+            </ul>
+            <p><strong>Propósito de la plataforma:</strong> Proporcionar una interfaz unificada, accesible y optimizada para facilitar el uso de múltiples servicios de terceros, eliminando la necesidad de interactuar individualmente con cada API externa y mejorando significativamente la experiencia del usuario.</p>
+            
+            <h3>3. Uso de Tecnologías de Terceros</h3>
+            <p>Esta plataforma actúa exclusivamente como intermediario técnico o "agregador" de servicios externos. El usuario reconoce y acepta que:</p>
+            <ul>
+                <li>Este sitio web no es propietario de las tecnologías subyacentes de los servicios integrados</li>
+                <li>La disponibilidad de los servicios externos no está bajo el control de esta plataforma</li>
+                <li>No se garantiza la funcionalidad continua, ininterrumpida o libre de errores de las APIs de terceros</li>
+                <li>Los términos de uso, límites de utilización, restricciones y costos de cada API son establecidos y controlados exclusivamente por sus respectivos proveedores</li>
+                <li>Los cambios, modificaciones o discontinuación de servicios de terceros están fuera del control de esta plataforma</li>
+            </ul>
+            
+            <h3>4. Costos, Tarifas y Límites de Uso</h3>
+            <p>El acceso y uso de Multifunciones como plataforma web es completamente gratuito. Sin embargo:</p>
+            <ul>
+                <li>Diversos servicios de terceros integrados pueden requerir API Keys de planes de suscripción de pago</li>
+                <li>Los costos asociados al uso de servicios de terceros son responsabilidad exclusiva del usuario</li>
+                <li>Los límites de uso, cuotas y restricciones dependen de los planes de suscripción contratados con cada proveedor externo</li>
+                <li>Esta plataforma no se hace responsable de cargos económicos inesperados, excesos de cuota o costos adicionales generados por servicios externos</li>
+                <li>Es responsabilidad del usuario monitorear y gestionar sus consumos con cada proveedor de API</li>
+            </ul>
+            
+            <h3>5. Desarrollo, Financiamiento y Propiedad</h3>
+            <p>El desarrollo de esta plataforma fue realizado mediante:</p>
+            <ul>
+                <li>Contrato formal de servicios profesionales de desarrollo web</li>
+                <li>Compensación económica establecida y acordada por concepto de desarrollo, implementación y despliegue</li>
+                <li>Inversión dedicada al mantenimiento técnico continuo de la plataforma según términos contractuales</li>
+            </ul>
+            
+            <h3>6. Responsabilidades y Limitaciones del Desarrollador</h3>
+            <p><strong>El desarrollador ES responsable de:</strong></p>
+            <ul>
+                <li>La funcionalidad técnica de la interfaz web</li>
+                <li>La correcta integración de las APIs de terceros</li>
+                <li>El mantenimiento de la plataforma según lo establecido contractualmente</li>
+                <li>La seguridad técnica del código y la infraestructura del sitio web</li>
+            </ul>
+            <p><strong>El desarrollador NO es responsable de:</strong></p>
+            <ul>
+                <li>El contenido generado, descargado o procesado por los usuarios</li>
+                <li>El uso, difusión o aplicación que se dé a la plataforma</li>
+                <li>Fallos, interrupciones o errores en servicios de terceros</li>
+                <li>La difusión, distribución, modificaciones posteriores o uso comercial del sitio web</li>
+                <li>Violaciones de derechos de autor, propiedad intelectual o leyes aplicables por parte de usuarios</li>
+            </ul>
+            
+            <h3>7. Responsabilidades del Propietario del Servicio</h3>
+            <p>La difusión, divulgación, distribución, promoción, modificaciones posteriores y cualquier uso comercial de este sitio web son responsabilidad exclusiva del propietario del servicio. El desarrollador no asume responsabilidad sobre estas actividades.</p>
+            
+            <h3>8. Uso Aceptable y Conducta del Usuario</h3>
+            <p>Los usuarios se comprometen a:</p>
+            <ul>
+                <li>Utilizar el servicio de forma legal, ética y responsable</li>
+                <li>No emplear la plataforma para actividades ilegales o que infrinjan derechos de terceros</li>
+                <li>Respetar los derechos de autor, propiedad intelectual y licencias de contenido</li>
+                <li>No intentar acceder de forma no autorizada a sistemas, APIs o infraestructuras</li>
+                <li>No sobrecargar los servicios con solicitudes excesivas o automatizadas que puedan constituir abuso</li>
+                <li>Cumplir con los términos de servicio de cada proveedor de API de terceros</li>
+                <li>No utilizar el servicio para distribuir malware, spam o contenido malicioso</li>
+            </ul>
+            
+            <h3>9. Limitación Integral de Responsabilidad</h3>
+            <p>Ni el desarrollador, ni los propietarios, ni los operadores de este sitio web se hacen responsables de:</p>
+            <ul>
+                <li>Interrupciones, suspensiones o discontinuación del servicio</li>
+                <li>Pérdida de datos, información o contenido</li>
+                <li>Daños directos, indirectos, incidentales, consecuentes o punitivos derivados del uso o imposibilidad de uso del servicio</li>
+                <li>Contenido inapropiado, ilegal o que infrinja derechos de terceros generado por usuarios</li>
+                <li>Fallos, errores o indisponibilidad de APIs de terceros</li>
+                <li>Costos inesperados, excesos de cuota o cargos económicos de servicios externos</li>
+                <li>Violaciones de derechos de autor o propiedad intelectual cometidas por usuarios</li>
+                <li>Inexactitudes, errores o calidad del contenido generado por servicios de terceros</li>
+            </ul>
+            
+            <h3>10. Propiedad Intelectual</h3>
+            <p>El diseño, código fuente, estructura, organización y elementos de esta plataforma web están protegidos por derechos de autor y propiedad intelectual. Las tecnologías, contenidos y resultados generados mediante APIs de terceros son propiedad de sus respectivos titulares.</p>
+            
+            <h3>11. Modificaciones al Servicio y Términos</h3>
+            <p>Los operadores de esta plataforma se reservan el derecho de:</p>
+            <ul>
+                <li>Modificar, suspender o discontinuar servicios total o parcialmente sin previo aviso</li>
+                <li>Actualizar, modificar o revisar estos términos y condiciones</li>
+                <li>Agregar, remover o modificar integraciones de APIs de terceros</li>
+                <li>Implementar nuevas funcionalidades o restricciones de uso</li>
+            </ul>
+            <p>Es responsabilidad del usuario revisar periódicamente estos términos para mantenerse informado de posibles cambios.</p>
+            
+            <h3>12. Ausencia de Garantías</h3>
+            <p>Este servicio se proporciona "tal cual" (as is) y "según disponibilidad" (as available) sin garantías de ningún tipo, ya sean expresas o implícitas, incluyendo pero no limitándose a:</p>
+            <ul>
+                <li>Garantías de comerciabilidad</li>
+                <li>Idoneidad para un propósito particular</li>
+                <li>No infracción de derechos de terceros</li>
+                <li>Disponibilidad continua e ininterrumpida</li>
+                <li>Ausencia de errores o defectos</li>
+            </ul>
+            
+            <h3>13. Indemnización</h3>
+            <p>El usuario acepta indemnizar, defender y mantener indemnes al desarrollador, propietarios y operadores de esta plataforma frente a cualquier reclamo, demanda, pérdida, responsabilidad o gasto (incluyendo honorarios legales) que surja del uso indebido del servicio, violación de estos términos o infracción de derechos de terceros.</p>
+            
+            <h3>14. Jurisdicción y Ley Aplicable</h3>
+            <p>Estos términos y condiciones se rigen e interpretan de acuerdo con las leyes aplicables según la jurisdicción del propietario del servicio, sin dar efecto a principios de conflicto de leyes.</p>
+            
+            <h3>15. Separabilidad</h3>
+            <p>Si alguna disposición de estos términos es declarada inválida o inaplicable por autoridad competente, las demás disposiciones continuarán en pleno vigor y efecto.</p>
+            
+            <h3>16. Contacto y Soporte Técnico</h3>
+            <p>Para consultas relacionadas con el funcionamiento técnico de la plataforma, el usuario debe referirse a la documentación proporcionada. El soporte técnico está sujeto a los términos del contrato de mantenimiento establecido y no incluye asistencia sobre el uso de APIs de terceros.</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="closeModal('termsModal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_VOICES = ['Kore','Puck','Charon','Leda','Achernar','Aoede','Autonoe','Callirrhoe','Despina','Erinome','Gacrux','Laomedeia','Pulcherrima','Sulafat','Vindemiatrix','Zephyr','Achird','Algenib','Algieba','Alnilam','Enceladus','Fenrir','Iapetus','Orus','Rasalgethi','Sadachbia','Sadaltager','Schedar','Umbriel','Zubenelgenubi'];
+        
+        let currentAudio = null;
+        let currentBlob = null;
+        
+        const API_DESCRIPTIONS = {
+            tts: {
+                google: 'Sistema avanzado de Google para generación de voz con soporte multi-hablante. Permite crear conversaciones con múltiples voces simultáneas utilizando 30 opciones de voces naturales y conversacionales.',
+                tiktok: 'Motor de síntesis de voz neural de TikTok. Ofrece voces optimizadas para contenido digital con alta naturalidad y expresividad.',
+                amazon: 'Plataforma profesional Amazon Polly con más de 52 voces en múltiples idiomas. Sistema empresarial de síntesis de voz con alta calidad y fiabilidad.',
+                loquendo: 'Motor clásico de texto a voz Loquendo con más de 148 voces disponibles en 25 idiomas. Sistema reconocido por su claridad y versatilidad lingüística.'
+            },
+            downloaders: {
+                youtube: 'Servicio optimizado exclusivamente para YouTube. Permite descargar videos en múltiples calidades desde 360p hasta 2160p (4K). API especializada con alta velocidad de procesamiento.',
+                spotify: 'Servicio especializado en descarga de pistas musicales desde Spotify. Proporciona información completa del track y link de descarga directa en formato MP3.',
+                social: 'Plataforma universal compatible con múltiples redes sociales y servicios de video (YouTube, TikTok, Instagram, Facebook, Twitter, etc.). Solución versátil para diversos contenidos multimedia.'
+            },
+            generators: {
+                music: 'Generador de música mediante inteligencia artificial. Crea pistas musicales completas en 7 géneros diferentes (Trap, Rock, Pop, Jazz, Classical, Electronic, Reggaeton). Cada generación produce un archivo MP3 único.',
+                image: 'Generador de imágenes fotorrealistas mediante el modelo Flux Realism. Crea imágenes de 1024x1024 píxeles de alta calidad a partir de descripciones textuales. Sin marcas de agua, calidad profesional.'
+            }
+        };
+        
+        window.onload = function() {
+            changeTTSAPI();
+            changeDownloaderAPI();
+            changeGeneratorAPI();
+        };
+        
+        function showCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.api-section').forEach(section => section.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(category + '-section').classList.add('active');
+        }
+        
+        function changeTTSAPI() {
+            const api = document.getElementById('tts-api-select').value;
+            const content = document.getElementById('tts-content');
+            const description = document.getElementById('tts-description');
+            
+            description.textContent = API_DESCRIPTIONS.tts[api];
+            
+            if (api === 'google') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>Clave API de Google Gemini:</label>
+                        <input type="text" id="google-api-key" placeholder="Ingrese su API Key de Google Gemini" value="${localStorage.getItem('google_api_key') || ''}">
+                        <small>Obtenga su clave de acceso en <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></small>
+                    </div>
+                    <div class="voice-grid-container">
+                        <label>Seleccione voces para insertar en el texto (formato {{@NombreVoz}}):</label>
+                        <div class="voice-grid" id="google-voice-grid"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Texto con etiquetas de voz:</label>
+                        <textarea id="google-text" placeholder="Formato de ejemplo:
+{{@Kore}}
+Hola, soy Kore y esta es una demostración del sistema.
+{{@Puck}}
+Yo soy Puck. El sistema soporta múltiples voces en una misma conversación.">${localStorage.getItem('google_text') || ''}</textarea>
+                    </div>
+                    <button class="action-btn" onclick="generateGoogleTTS()">Generar Audio</button>
+                    <div id="google-status" class="status"></div>
+                    <div id="google-result" class="result-box"></div>
+                `;
+                
+                const grid = document.getElementById('google-voice-grid');
+                GOOGLE_VOICES.forEach(voice => {
+                    const btn = document.createElement('button');
+                    btn.className = 'voice-btn';
+                    btn.textContent = voice;
+                    btn.onclick = () => insertVoiceTag('google-text', voice);
+                    grid.appendChild(btn);
+                });
+            } else if (api === 'tiktok') {
+                loadTikTokVoices();
+            } else if (api === 'amazon') {
+                loadAmazonVoices();
+            } else if (api === 'loquendo') {
+                loadLoquendoVoices();
+            }
+        }
+        
+        async function loadTikTokVoices() {
+            const content = document.getElementById('tts-content');
+            content.innerHTML = '<p style="text-align:center;padding:40px;"><span class="loading"></span> Cargando voces disponibles...</p>';
+            
+            try {
+                const response = await fetch('https://xlhyimcdp9om.manus.space/api/voices');
+                const voices = await response.json();
+                
+                let html = `
+                    <div class="input-group">
+                        <label>Seleccione una voz:</label>
+                        <select id="tiktok-voice">
+                            ${voices.map(v => `<option value="${v}">${v}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Texto a sintetizar:</label>
+                        <textarea id="tiktok-text" placeholder="Ingrese el texto que desea convertir a voz">${localStorage.getItem('tiktok_text') || ''}</textarea>
+                    </div>
+                    <button class="action-btn" onclick="generateTikTokTTS()">Generar Audio</button>
+                    <div id="tiktok-status" class="status"></div>
+                    <div id="tiktok-result" class="result-box"></div>
+                `;
+                content.innerHTML = html;
+            } catch (error) {
+                content.innerHTML = '<p class="status error show">Error al cargar las voces de TikTok. Verifique su conexión e intente nuevamente.</p>';
+            }
+        }
+        
+        async function loadAmazonVoices() {
+            const content = document.getElementById('tts-content');
+            content.innerHTML = '<p style="text-align:center;padding:40px;"><span class="loading"></span> Cargando voces disponibles...</p>';
+            
+            try {
+                const response = await fetch('https://amazon-polly-one.vercel.app/api/voices');
+                const voices = await response.json();
+                
+                let html = `
+                    <div class="input-group">
+                        <label>Seleccione una voz (${voices.length} opciones disponibles):</label>
+                        <select id="amazon-voice">
+                            ${voices.map(v => `<option value="${v}">${v}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Texto a sintetizar:</label>
+                        <textarea id="amazon-text" placeholder="Ingrese el texto que desea convertir a voz">${localStorage.getItem('amazon_text') || ''}</textarea>
+                    </div>
+                    <button class="action-btn" onclick="generateAmazonTTS()">Generar Audio</button>
+                    <div id="amazon-status" class="status"></div>
+                    <div id="amazon-result" class="result-box"></div>
+                `;
+                content.innerHTML = html;
+            } catch (error) {
+                content.innerHTML = '<p class="status error show">Error al cargar las voces de Amazon Polly. Verifique su conexión e intente nuevamente.</p>';
+            }
+        }
+        
+        async function loadLoquendoVoices() {
+            const content = document.getElementById('tts-content');
+            content.innerHTML = '<p style="text-align:center;padding:40px;"><span class="loading"></span> Cargando voces disponibles...</p>';
+            
+            try {
+                const response = await fetch('https://loquendo-tts.vercel.app/voices');
+                const voices = await response.json();
+                
+                let html = `
+                    <div class="input-group">
+                        <label>Seleccione una voz (${voices.length} opciones disponibles):</label>
+                        <select id="loquendo-voice">
+                            ${voices.map(v => `<option value="${v}">${v}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Texto a sintetizar:</label>
+                        <textarea id="loquendo-text" placeholder="Ingrese el texto que desea convertir a voz">${localStorage.getItem('loquendo_text') || ''}</textarea>
+                    </div>
+                    <button class="action-btn" onclick="generateLoquendoTTS()">Generar Audio</button>
+                    <div id="loquendo-status" class="status"></div>
+                    <div id="loquendo-result" class="result-box"></div>
+                `;
+                content.innerHTML = html;
+            } catch (error) {
+                content.innerHTML = '<p class="status error show">Error al cargar las voces de Loquendo. Verifique su conexión e intente nuevamente.</p>';
+            }
+        }
+        
+        function changeDownloaderAPI() {
+            const api = document.getElementById('downloader-api-select').value;
+            const content = document.getElementById('downloader-content');
+            const description = document.getElementById('downloader-description');
+            
+            description.textContent = API_DESCRIPTIONS.downloaders[api];
+            
+            if (api === 'youtube') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>URL del video de YouTube:</label>
+                        <input type="text" id="youtube-url" placeholder="https://youtu.be/... o https://www.youtube.com/watch?v=...">
+                    </div>
+                    <button class="action-btn" onclick="downloadYouTube()">Obtener Enlaces de Descarga</button>
+                    <div id="youtube-status" class="status"></div>
+                    <div id="youtube-result" class="result-box"></div>
+                `;
+            } else if (api === 'spotify') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>URL del track de Spotify:</label>
+                        <input type="text" id="spotify-url" placeholder="https://open.spotify.com/track/...">
+                    </div>
+                    <button class="action-btn" onclick="downloadSpotify()">Descargar Track</button>
+                    <div id="spotify-status" class="status"></div>
+                    <div id="spotify-result" class="result-box"></div>
+                `;
+            } else if (api === 'social') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>URL del contenido de redes sociales:</label>
+                        <input type="text" id="social-url" placeholder="URL de YouTube, TikTok, Instagram, Facebook, Twitter, etc.">
+                    </div>
+                    <button class="action-btn" onclick="downloadSocial()">Obtener Enlaces de Descarga</button>
+                    <div id="social-status" class="status"></div>
+                    <div id="social-result" class="result-box"></div>
+                `;
+            }
+        }
+        
+        function changeGeneratorAPI() {
+            const api = document.getElementById('generator-api-select').value;
+            const content = document.getElementById('generator-content');
+            const description = document.getElementById('generator-description');
+            
+            description.textContent = API_DESCRIPTIONS.generators[api];
+            
+            if (api === 'music') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>Seleccione el género musical:</label>
+                        <select id="music-genre">
+                            <option value="trap">Trap</option>
+                            <option value="rock">Rock</option>
+                            <option value="pop">Pop</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="classical">Classical</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="reggaeton">Reggaeton</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="generateMusic()">Generar Música</button>
+                    <div id="music-status" class="status"></div>
+                    <div id="music-result" class="result-box"></div>
+                `;
+            } else if (api === 'image') {
+                content.innerHTML = `
+                    <div class="input-group">
+                        <label>Descripción de la imagen a generar:</label>
+                        <textarea id="image-prompt" placeholder="Describa detalladamente la imagen que desea generar. Sea específico sobre elementos, estilo, colores y composición.">${localStorage.getItem('image_prompt') || ''}</textarea>
+                    </div>
+                    <button class="action-btn" onclick="generateImage()">Generar Imagen</button>
+                    <div id="image-status" class="status"></div>
+                    <div id="image-result" class="result-box"></div>
+                `;
+            }
+        }
+        
+        function insertVoiceTag(textareaId, voice) {
+            const textarea = document.getElementById(textareaId);
+            const tag = `{{@${voice}}}\n`;
+            const pos = textarea.selectionStart;
+            const before = textarea.value.substring(0, pos);
+            const after = textarea.value.substring(pos);
+            textarea.value = before + tag + after;
+            textarea.focus();
+            textarea.setSelectionRange(pos + tag.length, pos + tag.length);
+        }
+        
+        async function generateGoogleTTS() {
+            const apiKey = document.getElementById('google-api-key').value.trim();
+            const text = document.getElementById('google-text').value.trim();
+            
+            if (!apiKey) {
+                showStatus('google-status', 'Por favor, ingrese su API Key de Google Gemini', 'error');
+                return;
+            }
+            if (!text) {
+                showStatus('google-status', 'Por favor, ingrese texto con etiquetas de voz', 'error');
+                return;
+            }
+            
+            localStorage.setItem('google_api_key', apiKey);
+            localStorage.setItem('google_text', text);
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando audio...';
+            
+            try {
+                const voiceMatches = text.match(/\{\{@(\w+)\}\}/g);
+                if (!voiceMatches) {
+                    throw new Error('No se encontraron etiquetas de voz válidas');
+                }
+                
+                const usedVoices = [...new Set(voiceMatches.map(m => m.match(/\{\{@(\w+)\}\}/)[1]))];
+                
+                const lines = text.split('\n');
+                const dialogLines = [];
+                let currentSpeaker = null;
+                
+                for (let line of lines) {
+                    line = line.trim();
+                    if (!line) continue;
+                    
+                    const voiceMatch = line.match(/^\{\{@(\w+)\}\}(.*)$/);
+                    if (voiceMatch) {
+                        const voiceName = voiceMatch[1];
+                        const content = voiceMatch[2].trim();
+                        currentSpeaker = voiceName;
+                        if (content) {
+                            dialogLines.push(`${voiceName}: ${content}`);
+                        }
+                    } else if (currentSpeaker) {
+                        dialogLines.push(`${currentSpeaker}: ${line}`);
+                    }
+                }
+                
+                const conversationText = dialogLines.join('\n');
+                
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        contents: [{parts: [{text: conversationText}]}],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                multiSpeakerVoiceConfig: {
+                                    speakerVoiceConfigs: usedVoices.map(v => ({
+                                        speaker: v,
+                                        voiceConfig: {prebuiltVoiceConfig: {voiceName: v}}
+                                    }))
+                                }
+                            }
+                        }
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Error de API: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const base64Audio = data.candidates[0].content.parts[0].inlineData.data;
+                const blob = base64ToWavBlob(base64Audio);
+                
+                showAudioResult('google-result', blob, 'audio_google_gemini.wav');
+                showStatus('google-status', 'Audio generado exitosamente', 'success');
+            } catch (error) {
+                showStatus('google-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Audio';
+            }
+        }
+        
+        async function generateTikTokTTS() {
+            const voice = document.getElementById('tiktok-voice').value;
+            const text = document.getElementById('tiktok-text').value.trim();
+            
+            if (!text) {
+                showStatus('tiktok-status', 'Por favor, ingrese el texto a sintetizar', 'error');
+                return;
+            }
+            
+            localStorage.setItem('tiktok_text', text);
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando audio...';
+            
+            try {
+                const url = `https://xlhyimcdp9om.manus.space/api/generate?voice=${voice}&text=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Error en la solicitud a la API');
+                
+                const blob = await response.blob();
+                showAudioResult('tiktok-result', blob, 'audio_tiktok.mp3');
+                showStatus('tiktok-status', 'Audio generado exitosamente', 'success');
+            } catch (error) {
+                showStatus('tiktok-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Audio';
+            }
+        }
+        
+        async function generateAmazonTTS() {
+            const voice = document.getElementById('amazon-voice').value;
+            const text = document.getElementById('amazon-text').value.trim();
+            
+            if (!text) {
+                showStatus('amazon-status', 'Por favor, ingrese el texto a sintetizar', 'error');
+                return;
+            }
+            
+            localStorage.setItem('amazon_text', text);
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando audio...';
+            
+            try {
+                const url = `https://amazon-polly-one.vercel.app/api/tts?voice=${voice}&text=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Error en la solicitud a la API');
+                
+                const blob = await response.blob();
+                showAudioResult('amazon-result', blob, 'audio_amazon_polly.mp3');
+                showStatus('amazon-status', 'Audio generado exitosamente', 'success');
+            } catch (error) {
+                showStatus('amazon-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Audio';
+            }
+        }
+        
+        async function generateLoquendoTTS() {
+            const voice = document.getElementById('loquendo-voice').value;
+            const text = document.getElementById('loquendo-text').value.trim();
+            
+            if (!text) {
+                showStatus('loquendo-status', 'Por favor, ingrese el texto a sintetizar', 'error');
+                return;
+            }
+            
+            localStorage.setItem('loquendo_text', text);
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando audio...';
+            
+            try {
+                const url = `https://loquendo-tts.vercel.app/tts?voice=${voice}&text=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Error en la solicitud a la API');
+                
+                const blob = await response.blob();
+                showAudioResult('loquendo-result', blob, 'audio_loquendo.mp3');
+                showStatus('loquendo-status', 'Audio generado exitosamente', 'success');
+            } catch (error) {
+                showStatus('loquendo-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Audio';
+            }
+        }
+        
+        async function downloadYouTube() {
+            const url = document.getElementById('youtube-url').value.trim();
+            if (!url) {
+                showStatus('youtube-status', 'Por favor, ingrese una URL de YouTube', 'error');
+                return;
+            }
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Procesando...';
+            
+            try {
+                const response = await fetch(`https://you-tube-video-downloader-sOoty.vercel.app/download?url=${encodeURIComponent(url)}`);
+                if (!response.ok) throw new Error('Error al obtener información del video');
+                
+                const data = await response.json();
+                
+                let html = `
+                    <h3>${data.title}</h3>
+                    <img src="${data.thumbnail}" alt="Miniatura del video">
+                    <p><strong>Duración:</strong> ${data.duration}</p>
+                    <h4>Calidades disponibles para descarga:</h4>
+                    <div class="result-controls" style="flex-direction:column;">
+                `;
+                
+                for (const [quality, link] of Object.entries(data.downloads)) {
+                    html += `<a href="${link}" class="download-btn" download>Descargar ${quality}</a>`;
+                }
+                
+                html += '</div>';
+                
+                document.getElementById('youtube-result').innerHTML = html;
+                document.getElementById('youtube-result').classList.add('show');
+                showStatus('youtube-status', 'Video procesado correctamente', 'success');
+            } catch (error) {
+                showStatus('youtube-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Obtener Enlaces de Descarga';
+            }
+        }
+        
+        async function downloadSpotify() {
+            const url = document.getElementById('spotify-url').value.trim();
+            if (!url) {
+                showStatus('spotify-status', 'Por favor, ingrese una URL de Spotify', 'error');
+                return;
+            }
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Procesando...';
+            
+            try {
+                const response = await fetch(`https://spotify-downloader.Apisimpacientes.workers.dev/?url=${encodeURIComponent(url)}`);
+                if (!response.ok) throw new Error('Error al obtener información del track');
+                
+                const data = await response.json();
+                
+                const html = `
+                    <h3>${data.result.title}</h3>
+                    <p><strong>Artista:</strong> ${data.result.artist}</p>
+                    <p><strong>Duración:</strong> ${data.result.duration}</p>
+                    <div class="result-controls">
+                        <a href="${data.result.download_url}" class="download-btn" download>Descargar MP3</a>
+                    </div>
+                `;
+                
+                document.getElementById('spotify-result').innerHTML = html;
+                document.getElementById('spotify-result').classList.add('show');
+                showStatus('spotify-status', 'Track procesado correctamente', 'success');
+            } catch (error) {
+                showStatus('spotify-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Descargar Track';
+            }
+        }
+        
+        async function downloadSocial() {
+            const url = document.getElementById('social-url').value.trim();
+            if (!url) {
+                showStatus('social-status', 'Por favor, ingrese una URL', 'error');
+                return;
+            }
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Procesando...';
+            
+            try {
+                const response = await fetch(`https://social-downloader.apisimpacientes.workers.dev/?url=${encodeURIComponent(url)}`);
+                if (!response.ok) throw new Error('Error al obtener contenido');
+                
+                const data = await response.json();
+                
+                let html = '<h3>Enlaces de descarga disponibles:</h3><div class="result-controls" style="flex-direction:column;">';
+                
+                if (data.downloads && Array.isArray(data.downloads)) {
+                    data.downloads.forEach((item, i) => {
+                        html += `<a href="${item.url}" class="download-btn" download>Descargar opción ${i+1}</a>`;
+                    });
+                } else if (data.url) {
+                    html += `<a href="${data.url}" class="download-btn" download>Descargar contenido</a>`;
+                }
+                
+                html += '</div>';
+                
+                document.getElementById('social-result').innerHTML = html;
+                document.getElementById('social-result').classList.add('show');
+                showStatus('social-status', 'Contenido procesado correctamente', 'success');
+            } catch (error) {
+                showStatus('social-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Obtener Enlaces de Descarga';
+            }
+        }
+        
+        async function generateMusic() {
+            const genre = document.getElementById('music-genre').value;
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando música...';
+            
+            try {
+                const url = `https://music-generator.apisimpacientes.workers.dev/generate?genre=${genre}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Error al generar música');
+                
+                const blob = await response.blob();
+                showAudioResult('music-result', blob, `musica_generada_${genre}.mp3`);
+                showStatus('music-status', 'Música generada exitosamente', 'success');
+            } catch (error) {
+                showStatus('music-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Música';
+            }
+        }
+        
+        async function generateImage() {
+            const prompt = document.getElementById('image-prompt').value.trim();
+            if (!prompt) {
+                showStatus('image-status', 'Por favor, ingrese una descripción de la imagen', 'error');
+                return;
+            }
+            
+            localStorage.setItem('image_prompt', prompt);
+            
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span> Generando imagen...';
+            
+            try {
+                const url = `https://image-generator-gamma-blush.vercel.app/generate?prompt=${encodeURIComponent(prompt)}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Error al generar imagen');
+                
+                const blob = await response.blob();
+                const imgUrl = URL.createObjectURL(blob);
+                
+                const html = `
+                    <h3>Imagen Generada</h3>
+                    <img src="${imgUrl}" alt="Imagen generada por IA">
+                    <div class="result-controls">
+                        <a href="${imgUrl}" class="download-btn" download="imagen_generada.png">Descargar Imagen</a>
+                    </div>
+                `;
+                
+                document.getElementById('image-result').innerHTML = html;
+                document.getElementById('image-result').classList.add('show');
+                showStatus('image-status', 'Imagen generada exitosamente', 'success');
+            } catch (error) {
+                showStatus('image-status', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generar Imagen';
+            }
+        }
+        
+        function showAudioResult(containerId, blob, filename) {
+            currentBlob = blob;
+            const url = URL.createObjectURL(blob);
+            
+            const html = `
+                <h3>Audio Generado Exitosamente</h3>
+                <div class="result-controls">
+                    <button class="play-btn" onclick="togglePlay('${url}')">Reproducir</button>
+                    <button class="download-btn" onclick="downloadFile('${filename}')">Descargar</button>
+                </div>
+            `;
+            
+            document.getElementById(containerId).innerHTML = html;
+            document.getElementById(containerId).classList.add('show');
+        }
+        
+        function togglePlay(url) {
+            if (currentAudio && !currentAudio.paused) {
+                currentAudio.pause();
+                event.target.textContent = 'Reproducir';
+                event.target.classList.remove('playing');
+                return;
+            }
+            
+            if (currentAudio) currentAudio.pause();
+            
+            currentAudio = new Audio(url);
+            currentAudio.play();
+            event.target.textContent = 'Pausar';
+            event.target.classList.add('playing');
+            
+            currentAudio.onended = function() {
+                event.target.textContent = 'Reproducir';
+                event.target.classList.remove('playing');
+            };
+        }
+        
+        function downloadFile(filename) {
+            if (!currentBlob) return;
+            const url = URL.createObjectURL(currentBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function base64ToWavBlob(base64) {
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const wavData = addWavHeader(byteArray, 24000, 1, 16);
+            return new Blob([wavData], { type: 'audio/wav' });
+        }
+        
+        function addWavHeader(pcmData, sampleRate, channels, bitsPerSample) {
+            const dataSize = pcmData.length;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+            
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+            
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, channels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * channels * (bitsPerSample / 8), true);
+            view.setUint16(32, channels * (bitsPerSample / 8), true);
+            view.setUint16(34, bitsPerSample, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+            
+            const uint8View = new Uint8Array(buffer);
+            uint8View.set(pcmData, 44);
+            
+            return uint8View;
+        }
+        
+        function showStatus(id, message, type) {
+            const status = document.getElementById(id);
+            status.textContent = message;
+            status.className = `status ${type} show`;
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 5000);
+        }
+        
+        function clearAll() {
+            if (confirm('¿Está seguro de que desea limpiar todos los campos y resultados?')) {
+                document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+                document.querySelectorAll('.result-box').forEach(el => {
+                    el.classList.remove('show');
+                    el.innerHTML = '';
+                });
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                currentBlob = null;
+            }
+        }
+        
+        function showAbout() {
+            document.getElementById('aboutModal').style.display = 'block';
+        }
+        
+        function showPrivacy() {
+            document.getElementById('privacyModal').style.display = 'block';
+        }
+        
+        function showTerms() {
+            document.getElementById('termsModal').style.display = 'block';
+        }
+        
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
